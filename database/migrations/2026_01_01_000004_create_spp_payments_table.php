@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('spp_payments',function(Blueprint $t){$t->id();$t->foreignId('invoice_id')->constrained('spp_invoices')->cascadeOnDelete();$t->unsignedBigInteger('amount');$t->date('payment_date');$t->enum('method',['tunai','transfer']);$t->string('reference',100)->nullable();$t->text('notes')->nullable();$t->string('received_by')->nullable();$t->timestamps();}); } public function down(): void {Schema::dropIfExists('spp_payments');} };
