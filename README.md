@@ -34,19 +34,31 @@ Open `http://127.0.0.1:8000`.
 - Email: `admin@elitebalifootball.com`
 - Password: `password`
 
-Change this password after the first login. The seeder only creates the default account if it does not already exist.
+Change this password after the first login.
 
 ## Included modules
 - Admin login/logout
 - Dashboard summary
-- Student CRUD (including parent/guardian name and WhatsApp)
-- Age-group CRUD with monthly SPP fee
-- Monthly invoice generation for active students
+- Student CRUD, including parent/guardian name and WhatsApp
+- Individual monthly SPP amount for each student, set and edited by admin
+- Age-group management for training organization only
+- Monthly invoice generation using each student's own SPP amount
 - Payment recording (cash/bank transfer; partial or full)
 - Payment history and basic monthly report
 
+## Individual SPP rules
+- SPP is stored in `students.monthly_spp`; it is not calculated from the age group.
+- Admin must enter a monthly SPP amount when creating or editing a student.
+- Invoice generation skips active students whose monthly SPP is zero or has not been set.
+- Each generated invoice stores a copy of the student's SPP amount for that billing period. Updating a student's SPP later does not change invoices that already exist.
+- The `monthly_fee` column on the original `age_groups` table is retained only for compatibility with existing installations and is no longer used by the application.
+
+## Existing installation upgrade
+If this project is already installed, back up the database and files first, copy the updated files into the Laravel project, then run:
+```bash
+php artisan migrate
+```
+Edit each existing student and set their individual monthly SPP before generating the next month's invoices.
+
 ## Notes
-- Age groups are assigned manually by admin. Date of birth is stored for reference.
-- SPP fee is configured per age group. Use the same amount across groups if the academy uses a flat fee.
-- Invoice generation uses a unique student + billing month/year pair, so running it again will not duplicate existing invoices.
-- This is a starter implementation. Before production, configure HTTPS, backups, mail/WhatsApp integrations if needed, and change the seeded password.
+Before production, configure HTTPS, backups, and change the seeded password.
