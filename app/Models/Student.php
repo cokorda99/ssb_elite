@@ -10,7 +10,8 @@ class Student extends Model
 {
     protected $fillable = [
         'student_code', 'full_name', 'gender', 'birth_date', 'age_group_id',
-        'monthly_spp', 'parent_name', 'parent_whatsapp', 'joined_at', 'status',
+        'monthly_spp', 'parent_name', 'parent_whatsapp', 'parent_password', 'joined_at', 'status',
+        'photo_path', 'kia_number', 'birth_certificate_number',
     ];
 
     protected $casts = [
@@ -22,6 +23,11 @@ class Student extends Model
     public function ageGroup(): BelongsTo
     {
         return $this->belongsTo(AgeGroup::class);
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
     }
 
     public function invoices(): HasMany

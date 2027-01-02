@@ -1,64 +1,89 @@
-# ELITE BALI FOOTBALL – Academy Management System
+# ELITE BALI FOOTBALL — Academy Management System
 
-Starter application files for **Laravel 11 + Blade + Bootstrap 5 + MySQL**.
+Starter/update package for Laravel 11 + Blade + Bootstrap 5 + MySQL. The package contains the application files to merge into a standard Laravel 11 project; it does not include Laravel's vendor directory.
 
-## 1. Create Laravel 11 project
-```bash
-composer create-project laravel/laravel elite-bali-football "^11.0"
-cd elite-bali-football
-```
-Extract this package and copy its `app/`, `database/`, `resources/`, `routes/`, and `public/` folders into the Laravel project, merging folders.
+## Features
 
-## 2. Configure database
-Create a MySQL database, then update `.env`:
-```env
-APP_NAME="ELITE BALI FOOTBALL"
-APP_URL=http://127.0.0.1:8000
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=elite_bali_football
-DB_USERNAME=root
-DB_PASSWORD=
-```
+### Public landing page
+- Public academy landing page at `/` using ELITE BALI FOOTBALL navy/cyan identity.
+- Publicly lists published tournaments.
+- Separate entry points for administrator and parent/guardian login.
 
-## 3. Install and run
-```bash
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve
-```
-Open `http://127.0.0.1:8000`.
+### Administrator portal
+- Admin email/password login.
+- Dashboard, student CRUD, age-group CRUD, individual SPP invoices, payment records and reports.
+- Student profile photo, KIA number and birth-certificate number.
+- Automatic student login ID (`EBF-00001`, etc.) when a student is created.
+- Parent account is created automatically with initial password `12345678`.
+- Admin can reset a parent's password to `12345678` from the student edit form.
+- Attendance entry by date and age group.
+- Tournament CRUD: banner, date/time, location, description, age level, draft/published status.
+- Review and approve/reject payment proofs uploaded by parents.
 
-## Default administrator
-- Email: `admin@elitebalifootball.com`
-- Password: `password`
+### Parent / guardian portal
+- Login with student ID and password (initial password `12345678`).
+- View the student's profile, SPP invoices and payment history/status.
+- Upload payment proof and specify the amount paid for an outstanding monthly SPP invoice (JPG, PNG or PDF; max 5 MB).
+- View attendance records (present, excused, sick, absent).
+- Change the initial parent password from the parent portal.
 
-Change this password after the first login.
+### Individual SPP rule
+- Monthly SPP is set per student by the administrator; it is not derived from the age group.
+- Invoice generation snapshots each student's own monthly SPP amount.
+- Existing invoices are not recalculated when a student's monthly SPP is changed.
 
-## Included modules
-- Admin login/logout
-- Dashboard summary
-- Student CRUD, including parent/guardian name and WhatsApp
-- Individual monthly SPP amount for each student, set and edited by admin
-- Age-group management for training organization only
-- Monthly invoice generation using each student's own SPP amount
-- Payment recording (cash/bank transfer; partial or full)
-- Payment history and basic monthly report
+## Install / update
 
-## Individual SPP rules
-- SPP is stored in `students.monthly_spp`; it is not calculated from the age group.
-- Admin must enter a monthly SPP amount when creating or editing a student.
-- Invoice generation skips active students whose monthly SPP is zero or has not been set.
-- Each generated invoice stores a copy of the student's SPP amount for that billing period. Updating a student's SPP later does not change invoices that already exist.
-- The `monthly_fee` column on the original `age_groups` table is retained only for compatibility with existing installations and is no longer used by the application.
+1. Create a standard Laravel 11 project if you do not already have one:
+   ```bash
+   composer create-project laravel/laravel elite-bali-football "^11.0"
+   cd elite-bali-football
+   ```
+2. Extract this package and merge its `app/`, `database/`, `resources/`, `routes/`, and `public/` folders into the Laravel project.
+3. Configure MySQL in `.env`:
+   ```env
+   APP_NAME="ELITE BALI FOOTBALL"
+   APP_URL=http://127.0.0.1:8000
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=elite_bali_football
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+4. Run:
+   ```bash
+   php artisan key:generate
+   php artisan migrate --seed
+   php artisan storage:link
+   php artisan optimize:clear
+   php artisan serve
+   ```
+5. Open `http://127.0.0.1:8000`.
 
-## Existing installation upgrade
-If this project is already installed, back up the database and files first, copy the updated files into the Laravel project, then run:
+## Login addresses
+
+- Landing page: `/`
+- Administrator login: `/admin/login`
+- Parent login: `/orang-tua/login`
+- Admin seeded email: `admin@elitebalifootball.com`
+- Admin seeded password: `password`
+- Parent initial password: `12345678` (student ID is generated by the system when admin creates the student)
+
+Change the administrator password. Parents can change their initial password from the parent portal. Configure HTTPS and backups before production use.
+
+## Upgrade from the previous individual-SPP package
+
+Back up the project and database. Merge the package folders, then run:
+
 ```bash
 php artisan migrate
+php artisan storage:link
+php artisan optimize:clear
 ```
-Edit each existing student and set their individual monthly SPP before generating the next month's invoices.
 
-## Notes
-Before production, configure HTTPS, backups, and change the seeded password.
+The new migrations add parent login fields, student document/photo fields, tournaments, attendance and invoice payment-proof metadata. Existing student accounts are initialized with the requested parent password `12345678`.
+
+## Storage
+
+Uploaded student photos, tournament banners and parent payment proofs are stored on Laravel's `public` disk. Run `php artisan storage:link` so these files can be displayed.

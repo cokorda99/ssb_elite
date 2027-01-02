@@ -5,8 +5,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 class SppInvoice extends Model
 {
-    protected $fillable = ['student_id','billing_month','billing_year','amount','due_date'];
-    protected $casts = ['due_date'=>'date','amount'=>'integer'];
+    protected $fillable = ['student_id','billing_month','billing_year','amount','due_date','proof_path','proof_amount','proof_status','proof_uploaded_at','proof_note'];
+    protected $casts = ['due_date'=>'date','amount'=>'integer','proof_uploaded_at'=>'datetime'];
     public function student(): BelongsTo { return $this->belongsTo(Student::class); }
     public function payments(): HasMany { return $this->hasMany(SppPayment::class, 'invoice_id'); }
     public function getPaidAmountAttribute(): int { return (int) $this->payments()->sum('amount'); }
