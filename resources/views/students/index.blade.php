@@ -34,7 +34,7 @@
                 @forelse($students as $s)<tr>
                     <td>
                         <div class="d-flex align-items-center gap-2">@if($s->photo_path)<img
-                                src="{{ secure_asset('storage/'.$s->photo_path) }}" width="42" height="42"
+                                src="{{ asset('storage/'.$s->photo_path) }}" width="42" height="42"
                                 style="object-fit:cover;border-radius:50%">@else<div class="admin-avatar">
                                 {{ strtoupper(substr($s->full_name,0,1)) }}</div>@endif<div>
                                 <b>{{ $s->full_name }}</b><small

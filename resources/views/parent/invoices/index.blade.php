@@ -48,7 +48,7 @@
                         class="form-control form-control-sm" placeholder="Catatan (opsional)"
                         style="max-width:180px"><button class="btn btn-elite btn-sm">Upload Bukti</button></form>
             </div>@if($invoice->proof_path)<div class="small mt-2"><a target="_blank"
-                    href="{{ secure_asset('storage/'.$invoice->proof_path) }}">Lihat bukti yang diunggah</a></div>@endif
+                    href="{{ asset('storage/'.$invoice->proof_path) }}">Lihat bukti yang diunggah</a></div>@endif
             @endif
         </div>
     </div>@empty<div class="col-12">

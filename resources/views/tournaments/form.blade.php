@@ -14,7 +14,7 @@
         <div class="col-md-12"><label class="form-label">Banner Turnamen</label><input type="file" name="banner"
                 class="form-control" accept="image/*"><small class="text-muted">JPG, PNG, WEBP maksimal 5
                 MB.</small>@if(isset($tournament)&&$tournament->banner_path)<img class="mt-2 rounded"
-                src="{{ secure_asset('storage/'.$tournament->banner_path) }}" style="max-width:240px">@endif</div>
+                src="{{ asset('storage/'.$tournament->banner_path) }}" style="max-width:240px">@endif</div>
         <div class="col-12"><label class="form-label">Deskripsi *</label><textarea name="description" rows="5"
                 class="form-control" required>{{ old('description',$tournament->description??'') }}</textarea></div>
         <div class="col-md-4"><label class="form-label">Status *</label><select name="status" class="form-select">

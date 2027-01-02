@@ -34,7 +34,7 @@
             <tbody>
                 @forelse($invoices as $i)
                 <tr>
-                    <td><b>{{ $i->student->full_name }}</b><small class="d-block text-muted">{{ $i->student->student_code }}</small></td>
+                    <td><b>{{ $i->student->full_name }}</b><smallclass="d-block text-muted">{{ $i->student->student_code }}</small></td>
                     <td>{{ str_pad($i->billing_month,2,'0',STR_PAD_LEFT) }}/{{ $i->billing_year }}</td>
                     <td>Rp {{ number_format($i->amount,0,',','.') }}</td>
                     <td>Rp {{ number_format($i->paid_amount,0,',','.') }}</td>

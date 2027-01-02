@@ -34,11 +34,11 @@
             <p>Diunggah {{ optional($invoice->proof_uploaded_at)->format('d/m/Y H:i') }} · Nominal: Rp
                 {{ number_format($invoice->proof_amount,0,',','.') }} · Status: {{ ucfirst($invoice->proof_status) }}
             </p>
-        </div><a href="{{ secure_asset('storage/'.$invoice->proof_path) }}" target="_blank"
+        </div><a href="{{ asset('storage/'.$invoice->proof_path) }}" target="_blank"
             class="btn btn-outline-elite btn-sm">Buka Bukti</a>
     </div>
     @if(in_array(strtolower(pathinfo($invoice->proof_path,PATHINFO_EXTENSION)),['jpg','jpeg','png']))<img
-        src="{{ secure_asset('storage/'.$invoice->proof_path) }}" class="img-fluid rounded"
+        src="{{ asset('storage/'.$invoice->proof_path) }}" class="img-fluid rounded"
         style="max-height:360px">
     @endif
     @if($invoice->proof_status==='pending')

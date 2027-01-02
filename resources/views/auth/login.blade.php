@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Login | ELITE BALI FOOTBALL</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="{{ secure_asset('css/elite.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/elite.css') }}" rel="stylesheet">
 </head>
 
 <body class="login-body">
-    <div class="login-card"><img src="{{ secure_asset('images/elite-logo.webp') }}" alt="Elite Bali Football">
+    <div class="login-card"><img src="{{ asset('images/elite-logo.webp') }}" alt="Elite Bali Football">
         <div class="text-center mb-4">
             <h3>ELITE BALI FOOTBALL</h3>
             <p>ACADEMY MANAGEMENT SYSTEM</p>

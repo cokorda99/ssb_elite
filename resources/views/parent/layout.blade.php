@@ -7,13 +7,13 @@
     <title>@yield('title','Portal Orang Tua') | ELITE BALI FOOTBALL</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="{{ secure_asset('css/elite.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/elite.css') }}" rel="stylesheet">
 </head>
 
 <body>
     <div class="app-shell">
         <aside class="sidebar" id="parentSidebar"><a class="brand" href="{{ route('parent.dashboard') }}"><img
-                    src="{{ secure_asset('images/elite-logo.webp') }}"><span><b>ELITE BALI FOOTBALL</b><small>PARENT
+                    src="{{ asset('images/elite-logo.webp') }}"><span><b>ELITE BALI FOOTBALL</b><small>PARENT
                         PORTAL</small></span></a>
             <div class="menu-label">PARENT AREA</div><a
                 class="side-link {{ request()->routeIs('parent.dashboard')?'active':'' }}"
